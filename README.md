@@ -1,5 +1,44 @@
-Este proyecto consiste en un par de scripts en Bash que permiten gestionar una papelera personal dentro del directorio $HOME/.trash en sistemas Linux. La idea es ofrecer una forma segura de borrar y recuperar archivos sin eliminarlos permanentemente de inmediato.
+Este proyecto consiste en un par de scripts para gestionar una papelera personalizada en Linux. Permite mover archivos a un directorio de seguridad en lugar de eliminarlos definitivamente y recuperarlos de forma sencilla cuando sea necesario.
 
-El primer script, papelera.sh, se encarga de mover uno o varios archivos a la carpeta de basura. Si la carpeta no existe, el script la crea automáticamente. Es muy flexible: acepta múltiples archivos como argumentos, incluyendo nombres con espacios, y muestra un mensaje indicando qué archivos han sido borrados correctamente. En caso de que algún archivo no exista, el script lo notifica y continúa con los demás archivos.
+Scripts incluidos
+borrera.sh
 
-El segundo script, recuperar.sh, permite restaurar los archivos que se encuentran en la papelera de nuevo al directorio actual. Al igual que el script de borrado, maneja nombres con espacios y verifica que los archivos existan antes de intentar moverlos, mostrando mensajes claros de recuperación o de archivos no encontrados.# borrado-y-recuperado
+Este script funciona como un reemplazo seguro del comando rm. En lugar de destruir los datos, traslada los archivos a una carpeta de seguridad.
+
+Ruta de destino por defecto: $HOME/.trash
+
+Funcionamiento:
+
+Verifica la existencia del directorio de destino y lo crea si no existe.
+
+Comprueba que cada archivo pasado como argumento exista.
+
+Mueve los elementos a la papelera.
+
+Ejemplo de uso:
+
+./papelera.sh mi_archivo.txt carpeta_que_quieras_borrar/
+recuperar.sh
+
+Complemento del script anterior. Permite rescatar cualquier elemento que se encuentre actualmente en la papelera y devolverlo al directorio donde se está trabajando.
+
+Ruta de origen por defecto: $HOME/.trash
+
+Funcionamiento:
+
+Verifica que el archivo solicitado esté en la papelera.
+
+Mueve el archivo al directorio actual (.).
+
+Informa al usuario si el archivo no fue encontrado.
+
+Ejemplo de uso:
+
+./recuperar.sh mi_archivo.txt
+Buenas prácticas implementadas
+
+Uso de $@: Permite procesar múltiples archivos al mismo tiempo, conservando espacios en los nombres.
+
+Validaciones con test: Comprobación constante de existencia de archivos y directorios (-e, -d).
+
+Feedback en consola: Mensajes claros sobre el estado de cada operación, indicando qué archivos se movieron o recuperaron y cuáles no fueron encontrados.
