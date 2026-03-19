@@ -1,1 +1,5 @@
-# borrado-y-recuperado
+Este proyecto consiste en un par de scripts en Bash que permiten gestionar una papelera personal dentro del directorio $HOME/.trash en sistemas Linux. La idea es ofrecer una forma segura de borrar y recuperar archivos sin eliminarlos permanentemente de inmediato.
+
+El primer script, papelera.sh, se encarga de mover uno o varios archivos a la carpeta de basura. Si la carpeta no existe, el script la crea automáticamente. Es muy flexible: acepta múltiples archivos como argumentos, incluyendo nombres con espacios, y muestra un mensaje indicando qué archivos han sido borrados correctamente. En caso de que algún archivo no exista, el script lo notifica y continúa con los demás archivos.
+
+El segundo script, recuperar.sh, permite restaurar los archivos que se encuentran en la papelera de nuevo al directorio actual. Al igual que el script de borrado, maneja nombres con espacios y verifica que los archivos existan antes de intentar moverlos, mostrando mensajes claros de recuperación o de archivos no encontrados.# borrado-y-recuperado
